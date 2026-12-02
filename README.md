@@ -29,7 +29,7 @@ app.js                       Express app, mounts /api/pricing
 config/database.js           Sequelize connection (PostgreSQL)
 migrations/index.js          Creates the tables and loads the seed data
 src/models/                  Item, Organization, Pricing
-src/services/priceCalculator.js   Looks up the rate and calculates the total
+src/controllers/PricingControllers.js  Looks up the rate and calculates the total
 src/routes/pricingRoutes.js  POST /calculate-price
 src/seeders/                 Sample items, organisations and rates
 ```
@@ -75,4 +75,4 @@ Item types are `perishable` and `non-perishable`. The API returns 404 if the ite
 
 - Read the database settings from environment variables instead of the config file
 - Validate the request body and return 400 for bad input
-- Tests for the price calculation
+- Move the calculation into `src/services/priceCalculator.js` (currently an unused helper) and add tests for it
